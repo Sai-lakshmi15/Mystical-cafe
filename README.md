@@ -16,7 +16,7 @@ An interactive café website set in a cozy, illustrated autumn world. Explore th
 ## Features
 
 - Interactive café scene with ambient details and sounds
-- Menu organized into coffee, tea, and dessert categories
+- Menu organized into coffee and tea categories
 - Recipe booklet with drink origins, ingredients, and preparation details
 
 ## Run locally
