@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mystical Cafe</title>
+    <link rel="icon" href="images/coffee.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Homemade+Apple&family=Lora:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="menu.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <span class="brand">Mystical Cafe</span>
+      <nav aria-label="Main">
+        <a href="#story-dialog" data-info-dialog="story-dialog" aria-controls="story-dialog">Our Story</a>
+        <a href="#contact-dialog" data-info-dialog="contact-dialog" aria-controls="contact-dialog">Contact Us</a>
+      </nav>
+    </header>
+
+    <main class="home">
+      <div class="stage">
+        <img
+          class="scene"
+          src="images/cafe.jpg"
+          alt="Watercolour of Mystical Cafe in autumn, with a maple tree, outdoor table, sleeping cat and an open arched door"
+        />
+
+        <div class="lantern-glows" aria-hidden="true">
+          <i style="--x: 20%; --y: 37%; --size: 13%; --delay: -0.4s"></i>
+          <i style="--x: 52.8%; --y: 54.3%; --size: 9%; --delay: -1.6s"></i>
+          <i style="--x: 62.4%; --y: 54.3%; --size: 13%; --delay: -0.9s"></i>
+          <i style="--x: 78.7%; --y: 54.3%; --size: 13%; --delay: -2.2s"></i>
+          <i style="--x: 22.9%; --y: 76.5%; --size: 11%; --delay: -1.2s"></i>
+        </div>
+
+        <!-- Hanging lantern: click to swing for 10s (pivots from the ring on the branch) -->
+        <button class="lantern" type="button" aria-label="Swing the lantern">
+          <img src="images/lantern.png" alt="" />
+        </button>
+
+        <!-- Cat's tail: touch / hover / click to wag for 4s -->
+        <button class="tail" type="button" aria-label="Touch the cat's tail">
+          <img src="images/tail.png" alt="" />
+        </button>
+
+        <!-- Steam rising from the coffee cup -->
+        <div class="steam" aria-hidden="true">
+          <i style="--delay: 0s; --dur: 5.2s; --dx: -30%; --sway: 60%"></i>
+          <i style="--delay: 0.9s; --dur: 6s; --dx: 20%; --sway: -70%"></i>
+          <i style="--delay: 1.8s; --dur: 5.6s; --dx: -10%; --sway: 80%"></i>
+          <i style="--delay: 2.7s; --dur: 6.4s; --dx: 30%; --sway: -60%"></i>
+          <i style="--delay: 3.6s; --dur: 5.4s; --dx: -20%; --sway: 70%"></i>
+          <i style="--delay: 4.5s; --dur: 6.2s; --dx: 10%; --sway: -80%"></i>
+        </div>
+
+        <!-- Door -->
+        <button
+          class="door"
+          type="button"
+          aria-pressed="false"
+          aria-label="Open the cafe door"
+        >
+          <!-- the closed door swings open to show the scene underneath -->
+          <span class="panel">
+            <img src="images/closed-door.png" alt="" />
+          </span>
+
+          <!-- pumpkin stays in front of the door: the same painting, cut out along the pumpkin's outline -->
+          <svg
+            class="pumpkin"
+            viewBox="1122 418 186 347"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <mask
+                id="pumpkin-cut"
+                maskUnits="userSpaceOnUse"
+                x="1060"
+                y="700"
+                width="110"
+                height="90"
+              >
+                <path
+                  d="M1109.0 777.7C1107.0 777.7 1104.8 776.7 1102.8 775.8C1100.9 774.8 1099.4 772.7 1097.5 771.9C1095.5 771.1 1093.0 771.5 1090.9 771.0C1088.8 770.4 1086.5 769.9 1084.8 768.6C1083.2 767.3 1082.1 765.0 1081.1 763.1C1080.1 761.2 1078.9 759.2 1078.6 757.1C1078.4 755.0 1079.1 752.6 1079.7 750.5C1080.3 748.4 1081.1 746.3 1082.3 744.4C1083.5 742.6 1085.0 740.8 1086.7 739.4C1088.4 738.1 1090.4 736.9 1092.4 736.0C1094.4 735.2 1096.7 734.9 1098.8 734.4C1101.0 734.0 1103.2 733.4 1105.4 733.4C1107.6 733.3 1109.7 733.7 1111.9 734.1C1114.1 734.5 1116.2 735.6 1118.3 735.6C1120.5 735.5 1122.7 734.3 1124.8 734.0C1127.0 733.8 1129.3 733.9 1131.4 734.3C1133.5 734.7 1135.7 735.6 1137.6 736.7C1139.6 737.7 1141.4 739.0 1143.0 740.6C1144.5 742.1 1145.9 744.0 1146.8 746.0C1147.8 747.9 1148.4 750.2 1148.6 752.4C1148.9 754.5 1148.9 756.9 1148.4 759.0C1147.9 761.1 1147.0 763.3 1145.7 765.0C1144.4 766.7 1142.4 768.0 1140.6 769.2C1138.7 770.3 1136.6 771.2 1134.5 772.0C1132.5 772.8 1130.4 773.7 1128.2 774.1C1126.1 774.4 1123.8 773.9 1121.6 774.2C1119.5 774.4 1117.4 775.1 1115.3 775.7C1113.2 776.3 1111.1 777.7 1109.0 777.7Z"
+                  fill="#fff"
+                  stroke="#fff"
+                  stroke-width="0.8"
+                  filter="url(#soft)"
+                />
+              </mask>
+              <filter id="soft" x="-5%" y="-5%" width="110%" height="110%">
+                <feGaussianBlur stdDeviation="0.45" />
+              </filter>
+            </defs>
+            <image
+              href="images/cafe.jpg"
+              width="1727"
+              height="910"
+              mask="url(#pumpkin-cut)"
+            />
+          </svg>
+        </button>
+      </div>
+      <!-- Cafe interior: the picture plus its glowing lamps and the steaming cup.
+           .interior-stage is sized by script.js to match the picture's cover-fit,
+           so the glows and steam stay locked onto the artwork on every screen. -->
+      <div class="interior" aria-hidden="true">
+        <div class="interior-stage">
+          <img class="interior-scene" src="images/interior-scene.jpg" alt="" />
+
+          <div class="lantern-glows interior-glows">
+          <i style="--x: 15.69%; --y: 25.82%; --size: 12.38%; --delay: -0.4s"></i>
+          <i style="--x: 37.62%; --y: 28.18%; --size: 8.42%; --delay: -1.6s"></i>
+          <i style="--x: 58.56%; --y: 28.30%; --size: 8.42%; --delay: -0.9s"></i>
+          <i style="--x: 80.15%; --y: 25.70%; --size: 12.38%; --delay: -2.2s"></i>
+          <i style="--x: 27.62%; --y: 36.30%; --size: 7.43%; --delay: -1.2s"></i>
+          <i style="--x: 69.46%; --y: 36.30%; --size: 7.43%; --delay: -2.6s"></i>
+          <i style="--x: 94.21%; --y: 36.19%; --size: 7.43%; --delay: -0.2s"></i>
+          <i style="--x: 83.32%; --y: 68.55%; --size: 5.94%; --delay: -1.9s"></i>
+          <i class="jar" style="--x: 16.29%; --y: 86.35%; --size: 10.4%; --delay: -1.1s"></i>
+        </div>
+
+          <!-- the chalkboard on the wall: click to open the menu -->
+          <button
+            class="board-hotspot"
+            type="button"
+            tabindex="-1"
+            aria-label="Open the Mystical Cafe menu board"
+          >
+            <!-- transparent board overlays for the periodic pulse and hover expansion -->
+            <span class="board-zoom" aria-hidden="true">
+              <img src="images/chalkboard-highlight.png" alt="" draggable="false" />
+            </span>
+            <span class="board-hover" aria-hidden="true">
+              <img src="images/chalkboard-highlight.png" alt="" draggable="false" />
+            </span>
+          </button>
+
+          <!-- steam rising from the cup on the right-hand table -->
+          <div class="steam interior-steam">
+            <i style="--delay: 0s; --dur: 5.2s; --dx: -12%; --sway: 35%"></i>
+            <i style="--delay: 0.9s; --dur: 6s; --dx: 10%; --sway: -40%"></i>
+            <i style="--delay: 1.8s; --dur: 5.6s; --dx: -6%; --sway: 45%"></i>
+            <i style="--delay: 2.7s; --dur: 6.4s; --dx: 14%; --sway: -35%"></i>
+            <i style="--delay: 3.6s; --dur: 5.4s; --dx: -10%; --sway: 40%"></i>
+            <i style="--delay: 4.5s; --dur: 6.2s; --dx: 6%; --sway: -45%"></i>
+          </div>
+        </div>
+      </div>
+      <!-- Menu board (wooden frame) + recipe booklet; filled from coffee.json by menu.js -->
+      <div class="menu-overlay" id="menu-overlay" aria-hidden="true">
+        <div class="menu-backdrop"></div>
+        <div class="menu-row">
+          <section class="board" role="dialog" aria-modal="true" aria-labelledby="board-title">
+            <span class="plank left"></span>
+            <span class="plank right"></span>
+            <span class="plank top"></span>
+            <span class="plank bottom"></span>
+            <div class="chalk">
+              <button class="board-close" type="button" aria-label="Close the menu">&times;</button>
+              <header class="board-head">
+                <svg viewBox="0 0 40 32" aria-hidden="true">
+                  <path d="M6 12h24v8a9 9 0 0 1-9 9h-6a9 9 0 0 1-9-9z" />
+                  <path d="M30 14h2.5a3.5 3.5 0 0 1 0 7H29" />
+                  <path d="M14 3c-1.5 2 1.5 3 0 5M20 3c-1.5 2 1.5 3 0 5M26 3c-1.5 2 1.5 3 0 5" />
+                </svg>
+                <h2 id="board-title">Mystical Cafe</h2>
+              </header>
+              <nav class="board-tabs" aria-label="Coffee types"></nav>
+              <div class="board-viewport">
+                <div class="board-track"></div>
+              </div>
+              <footer class="board-nav">
+                <button class="nav-btn prev" type="button" aria-label="Previous page">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+                </button>
+                <div class="board-status" aria-live="polite">
+                  <span class="board-cat"></span>
+                  <span class="board-dots"></span>
+                </div>
+                <button class="nav-btn next" type="button" aria-label="Next page">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                </button>
+              </footer>
+            </div>
+          </section>
+
+          <aside class="booklet-slot">
+            <article class="booklet" aria-label="Coffee recipe booklet">
+              <span class="booklet-clip" aria-hidden="true"></span>
+              <button class="booklet-close" type="button" aria-label="Close the booklet">&times;</button>
+              <div class="booklet-page" aria-live="polite"></div>
+            </article>
+          </aside>
+        </div>
+      </div>
+      <p class="hint">Click the door to step inside</p>
+      <button
+        class="exit-button"
+        type="button"
+        aria-label="Exit cafe"
+        title="Return outside"
+        hidden
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M13 5h6v14h-6" />
+          <path d="M14 12H4m5-5-5 5 5 5" />
+        </svg>
+      </button>
+      <button class="sound-toggle" type="button" aria-label="Mute sounds" aria-pressed="false" title="Mute sounds">
+        <svg class="sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5 6 9H3v6h3l5 4z" />
+          <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+        </svg>
+        <svg class="sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5 6 9H3v6h3l5 4z" />
+          <path d="m16 9 5 6m0-6-5 6" />
+        </svg>
+      </button>
+      <canvas id="leaves" aria-hidden="true"></canvas>
+      <audio id="autumn-ambience" src="audios/autumn_ambience_faint_rustling.mp3" loop preload="auto"></audio>
+      <audio id="interior-ambience" src="audios/mystical-cafe-interior-ambience.mp3" loop preload="auto"></audio>
+      <audio id="doorbell" src="audios/cafe_doorbell_ring.mp3" preload="auto"></audio>
+      <audio id="ui-click" src="audios/click.mp3" preload="auto"></audio>
+    </main>
+    <dialog class="info-dialog" id="story-dialog" aria-labelledby="story-title">
+      <button class="info-close" type="button" aria-label="Close Our Story" autofocus>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+      <p class="info-eyebrow">Our Story</p>
+      <h2 id="story-title">A little magic in every cup.</h2>
+      <p>Tucked away in a quiet corner of the world, our café was imagined as a place where time slows down, stories unfold, and every cup holds a little bit of magic.</p>
+      <p>We believe coffee is more than just a drink. It's the comfort of a familiar aroma on a rainy afternoon, the warmth of a conversation that lasts a little longer, and the small ritual that makes an ordinary day feel special.</p>
+      <p>Inspired by cosy autumn evenings, warm lights, and the charm of hidden little places, we created a space for curious souls, coffee lovers, dreamers, and anyone looking for a moment of peace.</p>
+      <p>From timeless classics to delightful little creations, every coffee has a story waiting to be discovered.</p>
+      <p>So, pull up a chair, let the world wait a little, and find your favourite corner.</p>
+      <p class="info-welcome"><strong>Welcome to our little world. Stay awhile, and let the magic brew.</strong></p>
+    </dialog>
+    <dialog class="info-dialog contact-dialog" id="contact-dialog" aria-labelledby="contact-title">
+      <button class="info-close" type="button" aria-label="Close Contact" autofocus>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+      <p class="info-eyebrow">The Mystical Café</p>
+      <h2 id="contact-title">Visit Our Little Corner</h2>
+      <address>
+        17 Moonflower Lane,<br />
+        Autumnwood Village,<br />
+        Near the Whispering Woods,<br />
+        Edinburgh, Scotland, EH1 2NG
+      </address>
+      <h3>Opening Hours</h3>
+      <p>Monday – Sunday<br />9:00 AM – 9:00 PM</p>
+      <h3>Get in Touch</h3>
+      <p>Email: <a href="mailto:hello@mysticalcafe.example">hello@mysticalcafe.example</a></p>
+      <p>Phone: <a href="tel:+447700900123">+44 7700 900123</a></p>
+      <p class="info-welcome"><em>For lost souls, coffee lovers, and curious wanderers — our doors are always open.</em></p>
+    </dialog>
+    <script src="script.js"></script>
+    <script src="coffee.json"></script>
+    <script src="menu.js"></script>
+    <script src="info-dialogs.js"></script>
+  </body>
+</html>
