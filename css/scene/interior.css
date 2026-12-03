@@ -1,0 +1,100 @@
+/* ---------- Interior (fades in once you step inside) ---------- */
+.interior {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 2s ease;
+}
+.home.entered-interior .interior {
+  opacity: 1;
+}
+/* size and position are set by script.js (picture is 2020 x 887, covers the screen) */
+.interior-stage {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.interior-scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* the glow and steam only run while you are inside */
+.interior-glows i,
+.interior-steam i {
+  animation-play-state: paused;
+}
+.home.entered-interior .interior-glows i,
+.home.entered-interior .interior-steam i {
+  animation-play-state: running;
+}
+/* % of the 2020 x 887 picture: sits just over the rim of the cup on the right-hand table */
+.steam.interior-steam i {
+  width: 190%;
+  filter: drop-shadow(0 0 3px rgba(140, 70, 30, 0.5));
+}
+/* lamps on the bright interior picture need a stronger, livelier glow */
+.interior-glows i {
+  background: radial-gradient(
+    circle,
+    rgba(255, 244, 190, 0.95) 0%,
+    rgba(255, 205, 95, 0.65) 20%,
+    rgba(255, 160, 45, 0.38) 42%,
+    rgba(255, 130, 20, 0.16) 63%,
+    transparent 78%
+  );
+  animation-name: interior-glow;
+  animation-duration: 2.4s;
+}
+/* the golden jar on the left-hand table: a warm halo that spills onto the table */
+.interior-glows i.jar {
+  background: radial-gradient(
+    circle,
+    rgba(255, 249, 205, 1) 0%,
+    rgba(255, 222, 120, 0.8) 16%,
+    rgba(255, 178, 55, 0.5) 36%,
+    rgba(255, 140, 25, 0.2) 58%,
+    transparent 76%
+  );
+  animation-name: jar-glow;
+  animation-duration: 2s;
+}
+@keyframes jar-glow {
+  from {
+    opacity: 0.28;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  to {
+    opacity: 0.62;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+@keyframes interior-glow {
+  from {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(0.88);
+  }
+  50% {
+    opacity: 0.95;
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+}
+.steam.interior-steam {
+  z-index: 4;
+  left: 82.13%;     /* 1659 / 2020 */
+  top: 77.4%;       /*  687 / 887  */
+  width: 2.18%;     /*   44 / 2020 */
+  height: 7.9%;     /*   70 / 887  */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interior-glows i {
+    animation: none;
+  }
+}

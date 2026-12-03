@@ -1,0 +1,79 @@
+/* ---------- Booklet ---------- */
+.booklet-slot {
+  position: relative;
+  align-self: stretch;
+  flex: 0 0 auto;
+  width: 0;
+  margin-left: 0;
+  transition:
+    width 0.95s cubic-bezier(0.6, 0, 0.2, 1),
+    margin-left 0.95s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.menu-overlay.book-open .booklet-slot {
+  width: var(--book-w);
+  margin-left: var(--gap);
+}
+.booklet {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--book-w);
+  box-sizing: border-box;
+  padding: 0;
+  /* a single sheet of paper, not a book: it just fades in beside the board */
+  border-radius: 3px;
+  background: #f4e7c9;
+  box-shadow: 0 18px 30px rgba(20, 8, 2, 0.5), 0 2px 5px rgba(20, 8, 2, 0.3);
+  transform: translateX(24px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 0.3s ease,
+    opacity 0.25s ease,
+    visibility 0s linear 0.3s;
+}
+.menu-overlay.book-open .booklet {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    transform 0.6s ease 0.45s,
+    opacity 0.5s ease 0.45s,
+    visibility 0s linear 0.45s;
+}
+.booklet-page {
+  position: relative;
+  height: 100%;
+  box-sizing: border-box;
+  overflow-y: auto;
+  padding: 1.1rem 1.3rem 0;
+  border-radius: 3px;
+  color: #3b2414;
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(255, 255, 255, 0.5), transparent 60%),
+    #f4e7c9;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(110, 60, 24, 0.45) transparent;
+}
+.booklet-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid rgba(90, 50, 20, 0.5);
+  border-radius: 50%;
+  background: rgba(244, 231, 201, 0.9);
+  color: #5a2f17;
+  font: 400 1.1rem/1 "Lora", Georgia, serif;
+  cursor: pointer;
+  transition: background-color 0.25s;
+}
+.booklet-close:hover,
+.booklet-close:focus-visible {
+  background: #ffe9bb;
+  outline: none;
+}
+

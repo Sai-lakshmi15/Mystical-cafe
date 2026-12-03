@@ -1,0 +1,71 @@
+/* ---------- Header ---------- */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem 2rem;
+  padding-top: max(1.6rem, env(safe-area-inset-top, 0px));
+  padding-bottom: 1.6rem;
+  padding-left: max(clamp(16px, 4vw, 56px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(16px, 4vw, 56px), env(safe-area-inset-right, 0px));
+  background: linear-gradient(
+    to bottom,
+    rgba(45, 24, 12, 0.62),
+    rgba(45, 24, 12, 0)
+  );
+}
+.topbar a {
+  color: #fff3df;
+  text-decoration: none;
+  text-shadow: 0 1px 8px rgba(30, 14, 6, 0.7);
+}
+.brand {
+  color: #fff3df;
+  font-family: "Homemade Apple", cursive;
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 8px rgba(30, 14, 6, 0.7);
+  -webkit-text-stroke: 0.25px currentColor;
+}
+.topbar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem clamp(1rem, 2.5vw, 2.2rem);
+}
+.topbar nav a {
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding-block: 0.25rem;
+  border-bottom: 2px solid transparent;
+  transition:
+    border-color 0.25s,
+    color 0.25s;
+}
+.topbar nav a:hover,
+.topbar nav a[aria-current] {
+  color: #ffd9a0;
+}
+.topbar a:focus-visible {
+  outline: 2px solid #f0b25c;
+  outline-offset: 4px;
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    justify-content: center;
+    text-align: center;
+  }
+  .topbar nav {
+    justify-content: center;
+  }
+}

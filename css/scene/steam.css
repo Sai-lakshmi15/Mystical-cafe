@@ -1,0 +1,33 @@
+/* ---------- Steam above the coffee cup ---------- */
+.steam {
+  position: absolute;
+  z-index: 2;
+  left: 29.94%;     /* 517 / 1727 */
+  top: 68.7%;       /* 625 / 910  */
+  width: 2.084%;    /*  36 / 1727 */
+  height: 7.8%;     /*  71 / 910  */
+  pointer-events: none;
+}
+.steam i {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 150%;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 0 3px rgba(110, 70, 50, 0.28));
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.55) 35%, rgba(255, 255, 255, 0) 70%);
+  opacity: 0;
+  transform: translate(-50%, 0) scale(0.4);
+  animation: steam-rise var(--dur, 5.5s) ease-in-out var(--delay, 0s) infinite;
+}
+@keyframes steam-rise {
+  0%   { opacity: 0;    transform: translate(calc(-50% + var(--dx)), 0)       scale(0.4); }
+  15%  { opacity: 0.9; }
+  40%  { transform: translate(calc(-50% + var(--dx) + var(--sway)), -60%)     scale(0.8); }
+  70%  { opacity: 0.45; transform: translate(calc(-50% + var(--dx) - var(--sway) * 0.6), -115%) scale(1.15); }
+  100% { opacity: 0;    transform: translate(calc(-50% + var(--dx) + var(--sway) * 0.5), -165%) scale(1.5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .steam { display: none; }
+}

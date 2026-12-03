@@ -1,0 +1,21 @@
+/* ---------- Hint ---------- */
+.hint {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: max(1.6rem, env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  padding: 0.55rem 1.3rem;
+  border-radius: 99px;
+  background: rgba(45, 24, 12, 0.72);
+  color: #fff3df;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+.home.entered .hint {
+  opacity: 0;
+}

@@ -1,0 +1,95 @@
+/* ---------- Medium screens ---------- */
+@media (max-width: 1180px) {
+  .menu-overlay {
+    --board-w: min(860px, calc(100vw - var(--book-w) - var(--gap) - 56px));
+    --book-w: min(420px, 100%);
+    --gap: 20px;
+  }
+}
+
+/* ---------- Narrow screens: booklet replaces the board ---------- */
+@media (max-width: 1020px) {
+  .menu-overlay {
+    --board-w: min(620px, 100%);
+    --book-w: min(500px, 100%);
+  }
+  .board-tabs {
+    column-gap: 0.2rem;
+  }
+  .board-tabs button {
+    padding: 0.2rem 0.35rem;
+    font-size: 0.68rem;
+  }
+  .menu-row {
+    height: min(76vh, 620px);
+  }
+  .booklet-slot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    margin: 0;
+    pointer-events: none;
+    transition: none;
+  }
+  .menu-overlay.book-open .booklet-slot {
+    width: 100%;
+    margin: 0;
+  }
+  .booklet {
+    left: 50%;
+    margin-left: calc(var(--book-w) / -2);
+    pointer-events: auto;
+  }
+  .menu-overlay.book-open .board {
+    transform: translateX(-70%) scale(0.9);
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .menu-overlay {
+    padding: 108px 8px 10px;
+  }
+  .menu-row {
+    height: min(76vh, 620px);
+  }
+  .board {
+    --pl: 22px;
+  }
+  .chalk {
+    padding: 8px 10px 8px;
+  }
+  .board-head svg {
+    display: none;
+  }
+  .item-name {
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 620px) and (orientation: portrait) {
+  .board-page {
+    grid-template-columns: 1fr;
+    justify-content: stretch;
+    background-image: none;
+  }
+  .item {
+    justify-content: flex-start;
+  }
+  .item-sub {
+    margin-left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board,
+  .board-track,
+  .booklet,
+  .booklet-slot,
+  .menu-overlay.book-open .booklet,
+  .item {
+    transition-duration: 0.01s;
+    transition-delay: 0s;
+  }
+}

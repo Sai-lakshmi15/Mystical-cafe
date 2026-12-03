@@ -1,0 +1,33 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+body {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  background: #f1ddd0;
+}
+
+/* the picture covers the whole screen; on tall phones you can swipe sideways */
+.home {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* size and position are set by script.js (original picture is 1536 x 1024) */
+.stage {
+  position: absolute;
+  width: 1536px;
+  height: 1024px;
+}
+.scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

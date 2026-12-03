@@ -1,0 +1,120 @@
+/* ---------- Story and contact dialogs ---------- */
+.info-dialog {
+  position: relative;
+  width: min(960px, calc(100vw - 2rem));
+  max-height: min(86vh, 52rem);
+  max-height: min(86dvh, 52rem);
+  margin: auto;
+  padding: clamp(2rem, 4vw, 3.2rem);
+  overflow-y: auto;
+  border: 0;
+  border-radius: 1.5rem;
+  color: #fff;
+  background: transparent;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(22, 12, 7, 0.8);
+  overscroll-behavior: contain;
+  scrollbar-color: rgba(255, 243, 223, 0.62) transparent;
+  scrollbar-width: thin;
+}
+.info-dialog::-webkit-scrollbar {
+  width: 7px;
+}
+.info-dialog::-webkit-scrollbar-track {
+  background: transparent;
+}
+.info-dialog::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 99px;
+  background: rgba(255, 243, 223, 0.62);
+  background-clip: padding-box;
+}
+.info-dialog::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 243, 223, 0.88);
+  background-clip: padding-box;
+}
+.info-dialog::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.info-dialog::backdrop {
+  background: rgba(31, 19, 13, 0.48);
+  backdrop-filter: blur(8px);
+}
+.contact-dialog {
+  width: min(760px, calc(100vw - 2rem));
+}
+.info-close {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  border: 1px solid rgba(109, 59, 30, 0.25);
+  border-radius: 50%;
+  color: #6d3b1e;
+  background: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+}
+.info-close svg {
+  display: block;
+  width: 1.4rem;
+  height: 1.4rem;
+}
+.info-close:hover {
+  background: #f3e5d5;
+}
+.info-close:focus-visible,
+.info-dialog a:focus-visible {
+  outline: 2px solid #b9605a;
+  outline-offset: 3px;
+}
+.info-eyebrow {
+  margin: 0 0 0.5rem;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.info-dialog h2 {
+  margin: 0 0 1.4rem;
+  color: #fff;
+  font: 400 clamp(1.7rem, 4vw, 2.2rem)/1.5 "Homemade Apple", cursive;
+}
+.info-dialog h3 {
+  margin: 1.7rem 0 0.45rem;
+  color: #fff;
+  font: 600 1.35rem/1.35 "Cormorant Garamond", Georgia, serif;
+}
+.info-dialog p,
+.info-dialog address {
+  margin: 0 0 1.2rem;
+  font-size: clamp(1.3rem, 1.7vw, 1.5rem);
+  line-height: 1.75;
+  letter-spacing: 0.015em;
+}
+.info-dialog address {
+  font-style: normal;
+}
+.info-dialog a {
+  color: #fff;
+  text-decoration: none;
+}
+.info-dialog .info-welcome {
+  margin: 1.5rem 0 0;
+  color: #fff;
+}
+
+@media (max-width: 560px) {
+  .info-dialog {
+    width: calc(100vw - 1.25rem);
+    max-height: 88vh;
+    max-height: 88dvh;
+    padding: 2.6rem 1.25rem 1.5rem;
+    border-radius: 1rem;
+  }
+}

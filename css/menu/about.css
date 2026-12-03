@@ -1,0 +1,80 @@
+.seg {
+  display: flex;
+  gap: 0.3rem;
+  margin: 0.6rem 0 0.2rem;
+  padding: 0.25rem;
+  border-radius: 99px;
+  background: rgba(110, 60, 24, 0.12);
+}
+.seg button,
+.chips button {
+  border: 0;
+  cursor: pointer;
+  font: 400 0.72rem/1.8 "Lora", Georgia, serif;
+  color: #5a2f17;
+  transition: background-color 0.25s, color 0.25s;
+}
+.seg button {
+  flex: 1;
+  padding: 0.15rem 0.5rem;
+  border-radius: 99px;
+  background: none;
+}
+.seg button[aria-pressed="true"] {
+  background: #6d3b1e;
+  color: #fff3df;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.4rem 0;
+}
+.chips button {
+  padding: 0.1rem 0.75rem;
+  border-radius: 99px;
+  background: #e8d4a8;
+  box-shadow: inset 0 0 0 1.5px transparent;
+}
+.chips button.typical::after {
+  content: " \2605";
+  font-size: 0.65rem;
+}
+.chips button[aria-pressed="true"] {
+  background: #6d3b1e;
+  color: #fff3df;
+}
+.chips button:hover,
+.chips button:focus-visible {
+  box-shadow: inset 0 0 0 1.5px #6d3b1e;
+  outline: none;
+}
+.bk .chips-label {
+  margin: 0.5rem 0 0;
+  font: 600 0.9rem/1.3 "Lora", Georgia, serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a5a35;
+}
+.bk dl {
+  margin: 0.3rem 0;
+}
+.bk dt {
+  margin-top: 0.5rem;
+  font: 600 0.88rem/1.3 "Lora", Georgia, serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a5a35;
+}
+.bk dd {
+  margin: 0;
+  font: 500 1.05rem/1.45 "Lora", Georgia, serif;
+}
+.bk .note {
+  margin: 0.4rem 0;
+  padding: 0.4rem 0.7rem;
+  border-left: 3px solid #b9803f;
+  background: rgba(185, 128, 63, 0.14);
+  font: 500 1rem/1.4 "Lora", Georgia, serif;
+  font-style: italic;
+}

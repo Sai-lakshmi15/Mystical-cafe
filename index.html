@@ -10,8 +10,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Homemade+Apple&family=Lora:wght@400;500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="menu.css" />
+    <link rel="stylesheet" href="css/main.css" />
   </head>
   <body>
     <header class="topbar">
@@ -273,9 +272,28 @@
       <p>Phone: <a href="tel:+447700900123">+44 7700 900123</a></p>
       <p class="info-welcome"><em>For lost souls, coffee lovers, and curious wanderers — our doors are always open.</em></p>
     </dialog>
-    <script src="script.js"></script>
+    <!-- core -->
+    <script src="js/core/config.js"></script>
+    <script src="js/core/utils.js"></script>
+    <!-- scene -->
+    <script src="js/scene/audio.js"></script>
+    <script src="js/scene/layout.js"></script>
+    <script src="js/scene/leaves.js"></script>
+    <script src="js/scene/door.js"></script>
+    <script src="js/scene/lantern-tail.js"></script>
+    <!-- menu -->
     <script src="coffee.json"></script>
-    <script src="menu.js"></script>
-    <script src="info-dialogs.js"></script>
+    <script src="js/menu/data.js"></script>
+    <script src="js/menu/bean-info.js"></script>
+    <script src="js/menu/recipe-view.js"></script>
+    <script src="js/menu/about-sections.js"></script>
+    <script src="js/menu/about-view.js"></script>
+    <script src="js/menu/booklet.js"></script>
+    <script src="js/menu/board.js"></script>
+    <script src="js/menu/menu.js"></script>
+    <!-- page ui -->
+    <script src="js/ui/info-dialogs.js"></script>
+    <!-- start everything -->
+    <script src="js/main.js"></script>
   </body>
 </html>

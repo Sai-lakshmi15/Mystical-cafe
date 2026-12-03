@@ -1,0 +1,152 @@
+/* =====================================================
+   Spiral-notebook paper (ruled lines, metal coils, heart bullets)
+   ===================================================== */
+.booklet {
+  background:
+    linear-gradient(90deg, rgba(120, 72, 42, 0.2), rgba(120, 72, 42, 0) 40px),
+    #f7eddd;
+  border-radius: 4px 16px 16px 4px;
+}
+/* metal spiral coils poking out of the left edge, with punched holes */
+.booklet::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 8px;
+  bottom: 8px;
+  left: -14px;
+  width: 54px;
+  pointer-events: none;
+  background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='28'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f4f4f4'/%3E%3Cstop offset='.5' stop-color='%23a9a9ad'/%3E%3Cstop offset='1' stop-color='%23e9e9ec'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='36' cy='14' r='5' fill='%23000' fill-opacity='.38'/%3E%3Crect x='3' y='9' width='38' height='9' rx='4.5' fill='url(%23g)' stroke='%2378787c' stroke-width='.8'/%3E%3C/svg%3E") repeat-y;
+  border: 0;
+}
+/* rounded frame around the writing area */
+.booklet::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  bottom: 12px;
+  left: 48px;
+  right: 12px;
+  border: 3px solid #c99a68;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 4px #f7eddd, inset 0 0 0 6px rgba(201, 154, 104, 0.45);
+  pointer-events: none;
+}
+.booklet-page {
+  height: calc(100% - 24px);
+  margin: 12px 12px 12px 48px;
+  padding: 1.1rem 1.1rem 0 1.2rem;
+  border-radius: 18px;
+  color: #4a2a22;
+  background: #fff8ec;
+  scrollbar-color: rgba(138, 90, 53, 0.5) transparent;
+}
+.booklet-close {
+  top: 20px;
+  right: 20px;
+  border-color: #c99a68;
+  background: #f7eddd;
+  color: #6d3b1e;
+}
+.bk h3 {
+  color: #704323;
+}
+.bk .bk-origin,
+.bk dt,
+.bk-fact b,
+.bk .chips-label {
+  color: #8a5a35;
+}
+.bk h4 {
+  display: block;
+  width: fit-content;
+  border-bottom: 0;
+  color: #7a4a25;
+  text-decoration: underline wavy #c99a68;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+}
+.bk li::before {
+  content: "\2665";
+  color: #9a6537;
+}
+.bk-fact {
+  border: 1.5px dashed rgba(164, 106, 59, 0.5);
+  background: rgba(255, 255, 255, 0.55);
+}
+.bk-dots i {
+  border-color: #8a5a35;
+}
+.bk-dots i.on {
+  background: #9a6537;
+  border-color: #9a6537;
+}
+.bk-tags span {
+  background: #ead7b7;
+}
+.bk-tags span.warn {
+  background: #e8c9a5;
+}
+.bk .note {
+  border-left-color: #a46a3b;
+  background: rgba(185, 128, 63, 0.14);
+}
+.bk-foot {
+  margin: 0 -1.1rem;
+  padding: 1.2rem 1.1rem 0.9rem;
+  background: linear-gradient(180deg, rgba(255, 248, 236, 0), #fff8ec 55%);
+  z-index: 1;
+}
+.ask {
+  background: #8a572f;
+}
+.ask:hover,
+.ask:focus-visible {
+  background: #694021;
+}
+.ask .q {
+  background: #f7eddd;
+  color: #6d3b1e;
+}
+.seg {
+  background: rgba(164, 106, 59, 0.18);
+}
+.seg button,
+.chips button {
+  color: #5a2f17;
+}
+.seg button[aria-pressed="true"],
+.chips button[aria-pressed="true"] {
+  background: #8a572f;
+  color: #fff8ec;
+}
+.chips button {
+  background: #ead7b7;
+}
+.chips button:hover,
+.chips button:focus-visible {
+  box-shadow: inset 0 0 0 1.5px #8a572f;
+}
+.bk-photo {
+  background: #fff;
+}
+
+/* paper clip attached to the top edge of the white booklet paper, holding the photo */
+.booklet-clip {
+  position: absolute;
+  z-index: 3;
+  top: -12px;
+  right: 108px;
+  width: 22px;
+  height: 76px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  filter: drop-shadow(1px 1.5px 1.2px rgba(40, 20, 10, 0.35));
+  background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 76'%3E%3Cdefs%3E%3ClinearGradient id='m' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238c8a86'/%3E%3Cstop offset='.45' stop-color='%2355534f'/%3E%3Cstop offset='.75' stop-color='%239b9995'/%3E%3Cstop offset='1' stop-color='%23464441'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M18 48V10A7 7 0 0 0 4 10V65A5.5 5.5 0 0 0 15 65V48' fill='none' stroke='url(%23m)' stroke-width='2.2' stroke-linecap='butt' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.booklet.has-photo:not(.is-scrolled) .booklet-clip {
+  opacity: 1;
+}

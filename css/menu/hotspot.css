@@ -1,0 +1,107 @@
+.board-hotspot {
+  position: absolute;
+  z-index: 6;
+  left: 40.69%;
+  top: 31.57%;
+  width: 14.95%;
+  height: 26.49%;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.home.entered-interior .board-hotspot {
+  pointer-events: auto;
+}
+.board-hotspot:hover,
+.board-hotspot:focus-visible {
+  z-index: 7;
+  outline: none;
+}
+.board-zoom,
+.board-hover {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 4px;
+  transform-origin: center;
+  pointer-events: none;
+}
+.board-zoom {
+  animation: board-attention 30s ease-in-out infinite paused;
+  opacity: 0;
+}
+.board-hover {
+  opacity: 0;
+  transition:
+    opacity 0.4s ease,
+    transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.board-zoom img,
+.board-hover img {
+  position: absolute;
+  top: -3.19%;
+  left: -3.02%;
+  display: block;
+  width: 105.74%;
+  height: 105.6%;
+  max-width: none;
+  object-fit: fill;
+  user-select: none;
+}
+.home.entered-interior .board-zoom {
+  animation-play-state: running;
+}
+.board-hotspot:hover .board-zoom,
+.board-hotspot:focus-visible .board-zoom {
+  visibility: hidden;
+}
+.board-hotspot:hover .board-hover,
+.board-hotspot:focus-visible .board-hover {
+  opacity: 1;
+  transform: scale(1.025);
+}
+@keyframes board-attention {
+  0%,
+  5%,
+  10%,
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  2.5%,
+  7.5% {
+    transform: scale(1.025);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .board-zoom,
+  .board-hover {
+    animation: none;
+    transition: none;
+  }
+}
+.board-hotspot::after {
+  content: "View the menu";
+  position: absolute;
+  left: 50%;
+  bottom: -3.6rem;
+  transform: translateX(-50%) translateY(6px);
+  padding: 0.3rem 0.9rem;
+  border-radius: 99px;
+  background: rgba(45, 24, 12, 0.85);
+  color: #fff3df;
+  font: 400 0.8rem "Lora", Georgia, serif;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+}
+.board-hotspot:hover::after,
+.board-hotspot:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%);
+}

@@ -1,0 +1,81 @@
+/* ---------- Lantern & tail ----------
+   Positions are % of the 1727 x 910 scene, so they stay glued to the picture.
+   Nudge left/top/width here if you want to fine-tune the fit. */
+.lantern,
+.tail {
+  position: absolute;
+  z-index: 2;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.lantern img,
+.tail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+.lantern:focus-visible,
+.tail:focus-visible {
+  outline: 2px solid #f0b25c;
+  outline-offset: 3px;
+}
+
+/* sits exactly over the lantern in the picture; pivot = top of the chain, under the ring */
+.lantern {
+  left: 17.546%;    /* 303 / 1727 */
+  top: 26.703%;     /* 243 / 910  */
+  width: 4.806%;    /*  83 / 1727 */
+  height: 21.648%;  /* 197 / 910  */
+  transform-origin: 50% 0%;     /* the joint where it hangs from the first link */
+}
+.lantern.swinging {
+  animation: lantern-swing 10s linear both;
+}
+@keyframes lantern-swing {
+  0%   { transform: rotate(0deg);   animation-timing-function: ease-out; }
+  5%   { transform: rotate(16deg);  animation-timing-function: ease-in-out; }
+  15%  { transform: rotate(-14deg); animation-timing-function: ease-in-out; }
+  26%  { transform: rotate(11deg);  animation-timing-function: ease-in-out; }
+  37%  { transform: rotate(-9deg);  animation-timing-function: ease-in-out; }
+  48%  { transform: rotate(6.5deg); animation-timing-function: ease-in-out; }
+  59%  { transform: rotate(-4.5deg);animation-timing-function: ease-in-out; }
+  70%  { transform: rotate(3deg);   animation-timing-function: ease-in-out; }
+  81%  { transform: rotate(-1.8deg);animation-timing-function: ease-in-out; }
+  91%  { transform: rotate(0.8deg); animation-timing-function: ease-in-out; }
+  100% { transform: rotate(0deg); }
+}
+
+/* the thin end of the tail joins the cat's rump; the fluffy end trails away to the left */
+.tail {
+  left: 11.75%;     /* 203 / 1727 */
+  top: 82.4%;       /* 750 / 910  */
+  width: 4.7%;      /*  81 / 1727 */
+  height: 5.4%;     /*  49 / 910  */
+  transform-origin: 98% 40%;   /* the root, where it joins the cat */
+}
+.tail.wagging {
+  animation: tail-wag 4s linear both;
+}
+@keyframes tail-wag {
+  0%   { transform: rotate(0deg);   animation-timing-function: ease-out; }
+  7%   { transform: rotate(-16deg); animation-timing-function: ease-in-out; }
+  19%  { transform: rotate(12deg);  animation-timing-function: ease-in-out; }
+  31%  { transform: rotate(-12deg); animation-timing-function: ease-in-out; }
+  43%  { transform: rotate(9deg);   animation-timing-function: ease-in-out; }
+  56%  { transform: rotate(-6deg);  animation-timing-function: ease-in-out; }
+  70%  { transform: rotate(3.5deg); animation-timing-function: ease-in-out; }
+  85%  { transform: rotate(-1.5deg);animation-timing-function: ease-in-out; }
+  100% { transform: rotate(0deg); }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .lantern.swinging,
+  .tail.wagging {
+    animation: none;
+  }
+}

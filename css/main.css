@@ -1,0 +1,34 @@
+/* Mystical Cafe: single stylesheet entry point. Order matters (later files override earlier ones). */
+
+/* scene */
+@import url("scene/base.css");
+@import url("scene/glows.css");
+@import url("scene/steam.css");
+@import url("scene/interior.css");
+@import url("scene/lantern-tail.css");
+@import url("scene/door.css");
+@import url("scene/leaves.css");
+
+/* page chrome */
+@import url("ui/header.css");
+@import url("ui/exit-button.css");
+@import url("ui/hint.css");
+@import url("ui/sound-toggle.css");
+@import url("ui/info-dialogs.css");
+
+/* menu: chalkboard */
+@import url("menu/hotspot.css");
+@import url("menu/overlay.css");
+@import url("menu/board-frame.css");
+@import url("menu/board-chalk.css");
+@import url("menu/board-tabs.css");
+@import url("menu/board-pages.css");
+@import url("menu/board-nav.css");
+
+/* menu: recipe booklet */
+@import url("menu/booklet.css");
+@import url("menu/recipe.css");
+@import url("menu/booklet-footer.css");
+@import url("menu/about.css");
+@import url("menu/responsive.css");
+@import url("menu/booklet-theme.css");

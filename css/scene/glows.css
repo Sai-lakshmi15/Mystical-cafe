@@ -1,0 +1,44 @@
+.lantern-glows {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.lantern-glows i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 239, 177, 0.76) 0%,
+    rgba(255, 194, 79, 0.48) 22%,
+    rgba(255, 145, 35, 0.26) 46%,
+    rgba(255, 125, 16, 0.1) 66%,
+    transparent 78%
+  );
+  filter: blur(3px) drop-shadow(0 0 9px rgba(255, 164, 45, 0.4));
+  mix-blend-mode: screen;
+  opacity: 0.74;
+  transform: translate(-50%, -50%) scale(0.94);
+  animation: lantern-glow 1.6s ease-in-out var(--delay, 0s) infinite alternate;
+}
+@keyframes lantern-glow {
+  from {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(0.92);
+    filter: blur(3px) drop-shadow(0 0 7px rgba(255, 139, 28, 0.34));
+  }
+  to {
+    opacity: 0.84;
+    transform: translate(-50%, -50%) scale(1.06);
+    filter: blur(3px) drop-shadow(0 0 10px rgba(255, 199, 73, 0.5));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lantern-glows i {
+    animation: none;
+  }
+}
