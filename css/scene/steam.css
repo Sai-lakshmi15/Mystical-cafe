@@ -21,6 +21,18 @@
   transform: translate(-50%, 0) scale(0.4);
   animation: steam-rise var(--dur, 5.5s) ease-in-out var(--delay, 0s) infinite;
 }
+.steam:not(.interior-steam) i:nth-child(1) { --delay: 0s; --dur: 5.2s; --dx: -30%; --sway: 60%; }
+.steam:not(.interior-steam) i:nth-child(2) { --delay: 0.9s; --dur: 6s; --dx: 20%; --sway: -70%; }
+.steam:not(.interior-steam) i:nth-child(3) { --delay: 1.8s; --dur: 5.6s; --dx: -10%; --sway: 80%; }
+.steam:not(.interior-steam) i:nth-child(4) { --delay: 2.7s; --dur: 6.4s; --dx: 30%; --sway: -60%; }
+.steam:not(.interior-steam) i:nth-child(5) { --delay: 3.6s; --dur: 5.4s; --dx: -20%; --sway: 70%; }
+.steam:not(.interior-steam) i:nth-child(6) { --delay: 4.5s; --dur: 6.2s; --dx: 10%; --sway: -80%; }
+.interior-steam i:nth-child(1) { --delay: 0s; --dur: 5.2s; --dx: -12%; --sway: 35%; }
+.interior-steam i:nth-child(2) { --delay: 0.9s; --dur: 6s; --dx: 10%; --sway: -40%; }
+.interior-steam i:nth-child(3) { --delay: 1.8s; --dur: 5.6s; --dx: -6%; --sway: 45%; }
+.interior-steam i:nth-child(4) { --delay: 2.7s; --dur: 6.4s; --dx: 14%; --sway: -35%; }
+.interior-steam i:nth-child(5) { --delay: 3.6s; --dur: 5.4s; --dx: -10%; --sway: 40%; }
+.interior-steam i:nth-child(6) { --delay: 4.5s; --dur: 6.2s; --dx: 6%; --sway: -45%; }
 @keyframes steam-rise {
   0%   { opacity: 0;    transform: translate(calc(-50% + var(--dx)), 0)       scale(0.4); }
   15%  { opacity: 0.9; }

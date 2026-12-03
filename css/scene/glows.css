@@ -25,6 +25,20 @@
   transform: translate(-50%, -50%) scale(0.94);
   animation: lantern-glow 1.6s ease-in-out var(--delay, 0s) infinite alternate;
 }
+.lantern-glows:not(.interior-glows) i:nth-child(1) { --x: 20%; --y: 37%; --size: 13%; --delay: -0.4s; }
+.lantern-glows:not(.interior-glows) i:nth-child(2) { --x: 52.8%; --y: 54.3%; --size: 9%; --delay: -1.6s; }
+.lantern-glows:not(.interior-glows) i:nth-child(3) { --x: 62.4%; --y: 54.3%; --size: 13%; --delay: -0.9s; }
+.lantern-glows:not(.interior-glows) i:nth-child(4) { --x: 78.7%; --y: 54.3%; --size: 13%; --delay: -2.2s; }
+.lantern-glows:not(.interior-glows) i:nth-child(5) { --x: 22.9%; --y: 76.5%; --size: 11%; --delay: -1.2s; }
+.interior-glows i:nth-child(1) { --x: 15.69%; --y: 25.82%; --size: 12.38%; --delay: -0.4s; }
+.interior-glows i:nth-child(2) { --x: 37.62%; --y: 28.18%; --size: 8.42%; --delay: -1.6s; }
+.interior-glows i:nth-child(3) { --x: 58.56%; --y: 28.30%; --size: 8.42%; --delay: -0.9s; }
+.interior-glows i:nth-child(4) { --x: 80.15%; --y: 25.70%; --size: 12.38%; --delay: -2.2s; }
+.interior-glows i:nth-child(5) { --x: 27.62%; --y: 36.30%; --size: 7.43%; --delay: -1.2s; }
+.interior-glows i:nth-child(6) { --x: 69.46%; --y: 36.30%; --size: 7.43%; --delay: -2.6s; }
+.interior-glows i:nth-child(7) { --x: 94.21%; --y: 36.19%; --size: 7.43%; --delay: -0.2s; }
+.interior-glows i:nth-child(8) { --x: 83.32%; --y: 68.55%; --size: 5.94%; --delay: -1.9s; }
+.interior-glows i:nth-child(9) { --x: 16.29%; --y: 86.35%; --size: 10.4%; --delay: -1.1s; }
 @keyframes lantern-glow {
   from {
     opacity: 0.6;
