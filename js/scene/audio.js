@@ -1,4 +1,4 @@
-// Sound: ambience loops, doorbell, menu click, and the mute button.
+// Sound: ambience loops, interactions, menu click, and the mute button.
 (() => {
   const home = document.querySelector(".home");
   const soundButton = document.querySelector(".sound-toggle");
@@ -8,13 +8,17 @@
     interior: document.getElementById("interior-ambience"),
     doorbell: document.getElementById("doorbell"),
     click: document.getElementById("ui-click"),
+    lantern: document.getElementById("lantern-swing"),
+    cat: document.getElementById("cat-purr"),
   };
-  const volumes = { autumn: 0.35, interior: 0.4, doorbell: 0.7, click: 0.45 };
+  const volumes = { autumn: 0.35, interior: 0.4, doorbell: 0.7, click: 0.45, lantern: 0.7, cat: 0.6 };
   const loadErrors = {
     autumn: "Could not load autumn ambience",
     interior: "Could not load interior ambience",
     doorbell: "Could not load cafe doorbell",
     click: "Could not load menu click sound",
+    lantern: "Could not load lantern swing sound",
+    cat: "Could not load cat purr sound",
   };
 
   let muted = false;

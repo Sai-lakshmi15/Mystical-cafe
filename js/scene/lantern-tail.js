@@ -16,9 +16,20 @@
     lantern.addEventListener("animationend", () => lantern.classList.remove("swinging"));
     tail.addEventListener("animationend", () => tail.classList.remove("wagging"));
 
-    lantern.addEventListener("click", () => play(lantern, "swinging", true));
-    tail.addEventListener("click", () => play(tail, "wagging", true));
-    tail.addEventListener("pointerenter", () => play(tail, "wagging", false));   // mouse hover / touch
+    lantern.addEventListener("click", () => {
+      play(lantern, "swinging", true);
+      Cafe.audio.play("lantern", true);
+    });
+    tail.addEventListener("click", () => {
+      play(tail, "wagging", true);
+      Cafe.audio.play("cat", true);
+    });
+    tail.addEventListener("pointerenter", () => {
+      if (!tail.classList.contains("wagging")) {
+        play(tail, "wagging", false);
+        Cafe.audio.play("cat", true);
+      }
+    });   // mouse hover / touch
   }
 
   Cafe.lanternTail = { init };
